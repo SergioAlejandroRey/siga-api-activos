@@ -58,6 +58,21 @@ export class ActivosService {
     return activo;
   }
 
+  async resumen() {
+    const [total, disponibles, prestados, mantenimiento, baja] =
+      await Promise.all([
+        this.activosRepository.count(),
+        this.activosRepository.count({ where: { estado: 'Disponible' } }),
+        this.activosRepository.count({ where: { estado: 'Prestado' } }),
+        this.activosRepository.count({
+          where: { estado: 'En mantenimiento' },
+        }),
+        this.activosRepository.count({ where: { estado: 'Dado de baja' } }),
+      ]);
+
+    return { total, disponibles, prestados, mantenimiento, baja };
+  }
+
   async create(dto: CreateActivoDto): Promise<Activo> {
     const codigo = dto.codigo.trim().toUpperCase();
     const existente = await this.activosRepository.findOne({

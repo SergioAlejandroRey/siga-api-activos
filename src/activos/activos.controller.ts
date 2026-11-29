@@ -29,6 +29,11 @@ export class ActivosController {
     return this.activosService.findAll({ search, categoria, estado });
   }
 
+  @Get('resumen')
+  resumen() {
+    return this.activosService.resumen();
+  }
+
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.activosService.findOne(id);
