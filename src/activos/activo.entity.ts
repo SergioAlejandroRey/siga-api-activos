@@ -32,7 +32,7 @@ export class Activo {
   @Column({ length: 30, default: 'Disponible' })
   estado: string;
 
-  @Column({ length: 100, nullable: true })
+  @Column({ type: 'varchar', length: 100, nullable: true })
   responsable: string | null;
 
   @Column({ length: 100 })
